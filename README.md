@@ -13,7 +13,7 @@ Article: [taxi-one-dashboard](https://makemind.dev/en/field/taxi-one-dashboard)
 
 ## Open it in AppPlayer
 
-Add a server app with command `dart`, arguments `run bin/server.dart`, working directory `dashboard_server/`. The server serves its pages; the player draws them.
+Add a server app with command `dart`, arguments `run <absolute path>/dashboard_server/bin/server.dart`. The server finds its own files from where it is, so no working folder is needed. The server serves its pages; the player draws them.
 
 ## Verify
 

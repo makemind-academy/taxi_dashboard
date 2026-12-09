@@ -36,7 +36,7 @@ ap = AppPlayer()
 # On screen the vehicle's clock runs at 5x instead of 30x, so each phase of the
 # trip lasts long enough to be photographed. The meter is not told; it reads
 # the frames' own timestamps, and the fare comes out the same way.
-ap.register_server("com.makemind.sample.taxi", "Taxi", cwd=SERVER,
+ap.register_server("com.makemind.sample.taxi", "Taxi", server_dir=SERVER,
                    args=["run", "bin/server.dart", "--time-scale=5"])
 ap.restart()
 ap.open_server("com.makemind.sample.taxi")

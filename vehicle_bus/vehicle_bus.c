@@ -143,6 +143,8 @@ int main(int argc, char **argv) {
         if (strcmp(argv[i], "--scale") == 0) g_scale = atof(argv[i + 1]);
     }
     setvbuf(stdout, NULL, _IOLBF, 0);
+    /* Unbuffered: a second command already sent must stay visible to select(). */
+    setvbuf(stdin, NULL, _IONBF, 0);
     g_t0 = now_seconds();
 
     char line[LINE_MAX_LEN];

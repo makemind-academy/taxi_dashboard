@@ -19,6 +19,8 @@ import 'package:mcp_server/mcp_server.dart';
 /// anything**. The door frame starts the meter, the speed frames build the
 /// fare, arrival puts the payment in front of the passenger.
 void main(List<String> args) async {
+  // Relative paths below are the server folder's, wherever the server is started from.
+  Directory.current = File.fromUri(Platform.script).parent.parent;
   // `--time-scale=N` slows or speeds the simulated vehicle's clock. The meter
   // is not told: it integrates the timestamps the frames carry, so a trip that
   // is photographed phase by phase and a trip that runs in seven seconds bill
@@ -32,10 +34,10 @@ void main(List<String> args) async {
 
   const config = McpServerConfig(
     name: 'Taxi Dashboard',
-    version: '1.0.0',
+    version: '1.0.1',
     capabilities: ServerCapabilities(
       tools: ToolsCapability(listChanged: true),
-      resources: ResourcesCapability(listChanged: true),
+      resources: ResourcesCapability(listChanged: true, subscribe: true),
     ),
   );
 
@@ -51,7 +53,10 @@ void main(List<String> args) async {
 
   dashboard.listenToVehicle();
 
-  await Completer<void>().future;
+  // A stdio server lives as long as its client: when the client closes
+  // the connection, the process ends with it.
+  await transport.onClose;
+  exit(0);
 }
 
 class DashboardServer {
